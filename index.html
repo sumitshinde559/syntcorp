@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyntCorp | Technology Consultancy & Systems Integration</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        synth: {
+                            bg: '#0B1220',
+                            card: '#101827',
+                            accent: '#00D4FF',
+                            warning: '#FFB800',
+                            text: '#F0F4FF',
+                            border: '#3A4A6B',
+                            muted: '#94A3B8'
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': `linear-gradient(to right, #3A4A6B 1px, transparent 1px), linear-gradient(to bottom, #3A4A6B 1px, transparent 1px)`,
+                        'glow-gradient': 'radial-gradient(circle, rgba(0,212,255,0.15) 0%, rgba(11,18,32,0) 70%)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1220;
+            color: #F0F4FF;
+            overflow-x: hidden;
+        }
+
+        /* Subtle animated grid background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(58, 74, 107, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(58, 74, 107, 0.2) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(16, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(58, 74, 107, 0.5);
+        }
+
+        /* Terminal Cursor Blink */
+        .cursor-blink {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background-color: #00D4FF;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1220;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3A4A6B;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D4FF;
+        }
+
+        .glow-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-synth-accent selection:text-synth-bg font-sans relative">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-glow-gradient -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-glow-gradient -z-10 pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="ph-fill ph-hexagon text-3xl text-synth-accent"></i>
+                    <span class="font-display font-bold text-2xl tracking-tight text-white">SyntCorp</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-medium text-synth-muted hover:text-synth-accent transition-colors">Services</a>
+                    <a href="#process" class="text-sm font-medium text-synth-muted hover:text-synth-accent transition-colors">Process</a>
+                    <a href="#technologies" class="text-sm font-medium text-synth-muted hover:text-synth-accent transition-colors">Technologies</a>
+                    <a href="#contact" class="text-sm font-medium text-synth-muted hover:text-synth-accent transition-colors">Contact</a>
+                    <a href="#contact" class="bg-synth-accent/10 border border-synth-accent text-synth-accent px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-synth-accent hover:text-synth-bg transition-all">
+                        Book Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-synth-text hover:text-synth-accent focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-synth-card border-b border-synth-border">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-synth-text hover:text-synth-accent">Services</a>
+                <a href="#process" class="block px-3 py-2 text-base font-medium text-synth-text hover:text-synth-accent">Process</a>
+                <a href="#technologies" class="block px-3 py-2 text-base font-medium text-synth-text hover:text-synth-accent">Technologies</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-synth-text hover:text-synth-accent">Contact</a>
+                <a href="#contact" class="mt-4 text-center bg-synth-accent text-synth-bg px-5 py-3 rounded-full text-base font-bold">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-grid -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-synth-card border border-synth-border mb-6">
+                        <span class="w-2 h-2 rounded-full bg-synth-accent animate-pulse"></span>
+                        <span class="text-xs font-mono text-synth-muted tracking-wider uppercase">Integrate. Automate. Accelerate.</span>
+                    </div>
+                    
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-bold leading-[1.1] tracking-tight mb-6">
+                        CONNECTING <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-synth-text to-synth-muted">SYSTEMS.</span><br>
+                        <span class="text-synth-accent">AUTOMATING</span> <br>
+                        BUSINESS.
+                    </h1>
+                    
+                    <p class="text-lg text-synth-muted mb-8 max-w-xl leading-relaxed">
+                        Melbourne-based technology consultancy delivering custom websites, applications, CRM solutions, system integrations, marketing automation and API development.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="inline-flex justify-center items-center gap-2 bg-synth-accent text-synth-bg px-8 py-4 rounded-full font-bold hover:bg-opacity-90 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all">
+                            Book Consultation
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <a href="#services" class="inline-flex justify-center items-center gap-2 bg-transparent border border-synth-border text-synth-text px-8 py-4 rounded-full font-semibold hover:bg-synth-card hover:border-synth-muted transition-all">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Terminal) -->
+                <div class="relative mx-auto w-full max-w-lg lg:max-w-full">
+                    <!-- Referencing premium design aesthetic similar to ITcompanyweb.webp -> highly structural, sharp borders, tech-focused -->
+                    <div class="rounded-2xl border border-synth-border bg-synth-bg shadow-2xl overflow-hidden relative group">
+                        <!-- Terminal Header -->
+                        <div class="bg-synth-card border-b border-synth-border px-4 py-3 flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-synth-warning/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                            <div class="ml-4 text-xs font-mono text-synth-muted">root@syntcorp:~</div>
+                        </div>
+                        <!-- Terminal Body -->
+                        <div class="p-6 font-mono text-sm sm:text-base h-[320px] overflow-y-auto">
+                            <div id="terminal-content" class="text-synth-muted leading-relaxed">
+                                <!-- Lines added by JS -->
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay Glow -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-synth-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Marquee -->
+    <section class="py-10 border-y border-synth-border bg-synth-bg/50 backdrop-blur-sm overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 mb-6">
+            <h3 class="text-sm font-mono text-synth-muted uppercase tracking-widest text-center">Technologies We Work With</h3>
+        </div>
+        <div class="relative flex w-full">
+            <!-- Fade edges -->
+            <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-synth-bg to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-synth-bg to-transparent z-10"></div>
+            
+            <div class="flex animate-marquee whitespace-nowrap items-center space-x-12 px-6">
+                <!-- Set 1 -->
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-atom text-3xl"></i><span class="font-display font-semibold text-xl">React</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-hexagon text-3xl"></i><span class="font-display font-semibold text-xl">Node.js</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-briefcase text-3xl"></i><span class="font-display font-semibold text-xl">Zoho</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-cloud-check text-3xl"></i><span class="font-display font-semibold text-xl">Salesforce</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-hub text-3xl"></i><span class="font-display font-semibold text-xl">HubSpot</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-shopping-cart text-3xl"></i><span class="font-display font-semibold text-xl">Shopify</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-browser text-3xl"></i><span class="font-display font-semibold text-xl">WordPress</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-cloud text-3xl"></i><span class="font-display font-semibold text-xl">AWS</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-microsoft-logo text-3xl"></i><span class="font-display font-semibold text-xl">Azure</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-google-logo text-3xl"></i><span class="font-display font-semibold text-xl">Google Cloud</span></div>
+                
+                <!-- Set 2 (Duplicate for infinite loop) -->
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-atom text-3xl"></i><span class="font-display font-semibold text-xl">React</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-hexagon text-3xl"></i><span class="font-display font-semibold text-xl">Node.js</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-briefcase text-3xl"></i><span class="font-display font-semibold text-xl">Zoho</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-cloud-check text-3xl"></i><span class="font-display font-semibold text-xl">Salesforce</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-hub text-3xl"></i><span class="font-display font-semibold text-xl">HubSpot</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-shopping-cart text-3xl"></i><span class="font-display font-semibold text-xl">Shopify</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-browser text-3xl"></i><span class="font-display font-semibold text-xl">WordPress</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-cloud text-3xl"></i><span class="font-display font-semibold text-xl">AWS</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-microsoft-logo text-3xl"></i><span class="font-display font-semibold text-xl">Azure</span></div>
+                <div class="flex items-center gap-3 text-synth-muted hover:text-white transition-colors"><i class="ph ph-google-logo text-3xl"></i><span class="font-display font-semibold text-xl">Google Cloud</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <span class="text-synth-accent font-mono text-sm tracking-wider uppercase mb-2 block">Our Capabilities</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold">What We Build</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-browsers text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-desktop text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">Web Design & Development</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">Modern, responsive websites built for growth and performance. Optimized for speed, accessibility, and conversion.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-code-block text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-app-window text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">Custom Applications</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">AI-assisted and custom-built software solutions tailored to your specific business logic and workflows.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-users-three text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-database text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">CRM Solutions</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">Implementation, optimization and support across leading CRM platforms like Zoho, Salesforce, and HubSpot.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-plugs text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-link text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">System Integrations</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">Seamlessly connect disparate business systems, legacy software, and modern workflows for unified operations.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-paper-plane-tilt text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">Marketing Automation</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">Automate customer journeys, lead nurturing, and engagement across multiple digital touchpoints.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-synth-card rounded-2xl p-8 border border-synth-border glow-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <i class="ph-fill ph-hard-drives text-8xl text-synth-accent"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-synth-bg border border-synth-border flex items-center justify-center mb-6 text-synth-accent group-hover:scale-110 transition-transform">
+                        <i class="ph ph-arrows-left-right text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold mb-3">Data Migration & APIs</h3>
+                    <p class="text-synth-muted text-sm leading-relaxed">Secure data migrations and custom API development that keep your business information moving accurately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us & Stats Section -->
+    <section class="py-24 border-y border-synth-border bg-synth-card/50 relative">
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-synth-accent/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Content -->
+                <div>
+                    <span class="text-synth-accent font-mono text-sm tracking-wider uppercase mb-2 block">Why SyntCorp</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Why Businesses Choose Us</h2>
+                    <p class="text-synth-muted mb-8 leading-relaxed">
+                        We don't just write code; we solve business problems. Our approach bridges the gap between complex technology and tangible business outcomes.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">Business-first technology solutions</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">Modern and scalable architecture</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">Deep integration expertise</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">CRM and automation specialists</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">Local Melbourne support</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-synth-accent/20 flex items-center justify-center text-synth-accent">
+                                <i class="ph-bold ph-check text-xs"></i>
+                            </div>
+                            <span class="text-white">Transparent communication</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-synth-bg border border-synth-border rounded-2xl p-6 text-center">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-synth-accent mb-2">98%</div>
+                        <div class="text-sm font-mono text-synth-muted uppercase">Project Success Rate</div>
+                    </div>
+                    <div class="bg-synth-bg border border-synth-border rounded-2xl p-6 text-center">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-synth-accent mb-2">50+</div>
+                        <div class="text-sm font-mono text-synth-muted uppercase">Systems Integrated</div>
+                    </div>
+                    <div class="bg-synth-bg border border-synth-border rounded-2xl p-6 text-center">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-synth-accent mb-2">24/7</div>
+                        <div class="text-sm font-mono text-synth-muted uppercase">Support Available</div>
+                    </div>
+                    <div class="bg-synth-bg border border-synth-border rounded-2xl p-6 text-center">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-synth-accent mb-2">100%</div>
+                        <div class="text-sm font-mono text-synth-muted uppercase">Australian Based</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-synth-accent font-mono text-sm tracking-wider uppercase mb-2 block">Workflow</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold">How We Deliver</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-synth-border -z-10"></div>
+                <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-synth-accent w-0 transition-all duration-1000 -z-10" id="process-line"></div>
+
+                <!-- Step 1 -->
+                <div class="relative text-center group">
+                    <div class="w-24 h-24 mx-auto bg-synth-bg border-2 border-synth-border rounded-full flex items-center justify-center mb-6 group-hover:border-synth-accent transition-colors z-10 relative shadow-[0_0_15px_rgba(11,18,32,1)]">
+                        <span class="text-2xl font-display font-bold text-synth-muted group-hover:text-synth-accent transition-colors">01</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Discover</h3>
+                    <p class="text-sm text-synth-muted">Understand business objectives, challenges, and existing systems.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center group">
+                    <div class="w-24 h-24 mx-auto bg-synth-bg border-2 border-synth-border rounded-full flex items-center justify-center mb-6 group-hover:border-synth-accent transition-colors z-10 relative shadow-[0_0_15px_rgba(11,18,32,1)]">
+                        <span class="text-2xl font-display font-bold text-synth-muted group-hover:text-synth-accent transition-colors">02</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Design</h3>
+                    <p class="text-sm text-synth-muted">Define architecture, mapped workflows, and detailed user experiences.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center group">
+                    <div class="w-24 h-24 mx-auto bg-synth-bg border-2 border-synth-border rounded-full flex items-center justify-center mb-6 group-hover:border-synth-accent transition-colors z-10 relative shadow-[0_0_15px_rgba(11,18,32,1)]">
+                        <span class="text-2xl font-display font-bold text-synth-muted group-hover:text-synth-accent transition-colors">03</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Build</h3>
+                    <p class="text-sm text-synth-muted">Develop, integrate, and automate core business processes securely.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative text-center group">
+                    <div class="w-24 h-24 mx-auto bg-synth-bg border-2 border-synth-border rounded-full flex items-center justify-center mb-6 group-hover:border-synth-accent transition-colors z-10 relative shadow-[0_0_15px_rgba(11,18,32,1)]">
+                        <span class="text-2xl font-display font-bold text-synth-muted group-hover:text-synth-accent transition-colors">04</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Launch</h3>
+                    <p class="text-sm text-synth-muted">Test, deploy safely, and continuously optimize active solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Detailed -->
+    <section id="technologies" class="py-24 border-y border-synth-border bg-synth-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-synth-accent font-mono text-sm tracking-wider uppercase mb-2 block">Stack</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold">Our Engineering Ecosystem</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Frontend -->
+                <div class="bg-synth-bg border border-synth-border rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-synth-border">
+                        <i class="ph ph-layout text-2xl text-synth-accent"></i>
+                        <h3 class="font-display font-bold text-xl">Frontend</h3>
+                    </div>
+                    <ul class="space-y-3 font-mono text-sm text-synth-muted">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> React</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Tailwind CSS</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> JavaScript</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> TypeScript</li>
+                    </ul>
+                </div>
+
+                <!-- Backend -->
+                <div class="bg-synth-bg border border-synth-border rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-synth-border">
+                        <i class="ph ph-hard-drives text-2xl text-synth-accent"></i>
+                        <h3 class="font-display font-bold text-xl">Backend</h3>
+                    </div>
+                    <ul class="space-y-3 font-mono text-sm text-synth-muted">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Node.js</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Express</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> REST APIs</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> GraphQL</li>
+                    </ul>
+                </div>
+
+                <!-- CRM -->
+                <div class="bg-synth-bg border border-synth-border rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-synth-border">
+                        <i class="ph ph-users text-2xl text-synth-accent"></i>
+                        <h3 class="font-display font-bold text-xl">CRM</h3>
+                    </div>
+                    <ul class="space-y-3 font-mono text-sm text-synth-muted">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Zoho CRM</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Salesforce</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> HubSpot</li>
+                    </ul>
+                </div>
+
+                <!-- Automation -->
+                <div class="bg-synth-bg border border-synth-border rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-synth-border">
+                        <i class="ph ph-lightning text-2xl text-synth-accent"></i>
+                        <h3 class="font-display font-bold text-xl">Automation</h3>
+                    </div>
+                    <ul class="space-y-3 font-mono text-sm text-synth-muted">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Zoho Flow</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Zapier</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Make</li>
+                    </ul>
+                </div>
+
+                <!-- Cloud -->
+                <div class="bg-synth-bg border border-synth-border rounded-2xl p-6 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-synth-border">
+                        <i class="ph ph-cloud text-2xl text-synth-accent"></i>
+                        <h3 class="font-display font-bold text-xl">Cloud</h3>
+                    </div>
+                    <ul class="space-y-3 font-mono text-sm text-synth-muted">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> AWS</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Azure</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-caret-right text-synth-accent"></i> Cloudflare</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid -z-10 opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- CTA Text -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">Ready To Modernise Your Business?</h2>
+                    <p class="text-lg text-synth-muted mb-10 leading-relaxed">
+                        Whether you need a new website, CRM implementation, custom application, system integration or automation strategy, SyntCorp can help transform the way your business operates.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-accent">
+                                <i class="ph ph-map-pin text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Location</h4>
+                                <p class="text-synth-muted text-sm">Melbourne, Victoria, Australia</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-accent">
+                                <i class="ph ph-envelope-simple text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Email Us</h4>
+                                <p class="text-synth-muted text-sm">hello@syntcorp.com.au</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-synth-card border border-synth-border rounded-2xl p-8 relative shadow-2xl">
+                    <div id="form-success" class="hidden absolute inset-0 bg-synth-card rounded-2xl flex-col items-center justify-center z-20 p-8 text-center border border-synth-accent">
+                        <i class="ph-fill ph-check-circle text-6xl text-synth-accent mb-4"></i>
+                        <h3 class="text-2xl font-display font-bold mb-2">Message Received</h3>
+                        <p class="text-synth-muted">Thank you for contacting SyntCorp. Our team will be in touch shortly.</p>
+                        <button onclick="resetForm()" class="mt-6 text-sm text-synth-accent hover:underline">Send another message</button>
+                    </div>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Full Name</label>
+                                <input type="text" required class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Company Name</label>
+                                <input type="text" class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors" placeholder="Acme Corp">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Email Address</label>
+                                <input type="email" required class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Phone Number</label>
+                                <input type="tel" class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors" placeholder="0400 000 000">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Service Required</label>
+                            <select class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors appearance-none">
+                                <option value="">Select a service...</option>
+                                <option value="web">Web Design & Development</option>
+                                <option value="app">Custom Applications</option>
+                                <option value="crm">CRM Solutions</option>
+                                <option value="integration">System Integrations</option>
+                                <option value="automation">Marketing Automation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-synth-muted uppercase mb-2">Project Details</label>
+                            <textarea required rows="4" class="w-full bg-synth-bg border border-synth-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-synth-accent focus:ring-1 focus:ring-synth-accent transition-colors resize-none" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-synth-accent text-synth-bg font-bold py-4 rounded-lg hover:bg-opacity-90 transition-all hover:shadow-[0_0_15px_rgba(0,212,255,0.3)]">
+                            Start My Project
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-synth-bg border-t border-synth-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="ph-fill ph-hexagon text-3xl text-synth-accent"></i>
+                        <span class="font-display font-bold text-2xl tracking-tight text-white">SyntCorp</span>
+                    </div>
+                    <p class="text-synth-muted max-w-sm mb-6">Integrate. Automate. Accelerate. <br>Technology consultancy helping businesses scale through custom digital solutions.</p>
+                    <p class="text-sm font-mono text-synth-accent uppercase tracking-wider">Melbourne, Australia</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-synth-muted text-sm">
+                        <li><a href="#" class="hover:text-synth-accent transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-synth-accent transition-colors">Services</a></li>
+                        <li><a href="#technologies" class="hover:text-synth-accent transition-colors">Technologies</a></li>
+                        <li><a href="#contact" class="hover:text-synth-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-muted hover:text-synth-accent hover:border-synth-accent transition-all">
+                            <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-muted hover:text-synth-accent hover:border-synth-accent transition-all">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-muted hover:text-synth-accent hover:border-synth-accent transition-all">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-synth-card border border-synth-border flex items-center justify-center text-synth-muted hover:text-synth-accent hover:border-synth-accent transition-all">
+                            <i class="ph-fill ph-github-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-synth-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-synth-muted text-xs">© 2026 SyntCorp. All Rights Reserved.</p>
+                <div class="flex gap-4 text-xs text-synth-muted">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg', 'bg-synth-bg/90');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-synth-bg/90');
+                nav.classList.add('bg-transparent');
+            }
+        });
+
+        // Terminal Typewriter Effect
+        const terminalLines = [
+            "Initialising SyntCorp...",
+            "Connecting business systems...",
+            "Automating workflows...",
+            "Building scalable applications...",
+            "Deploying digital solutions...",
+            "<span class='text-synth-accent font-bold'>Integrate. Automate. Accelerate.</span>"
+        ];
+        
+        const terminalContent = document.getElementById('terminal-content');
+        let currentLine = 0;
+
+        function typeLine(text, isHTML = false) {
+            return new Promise(resolve => {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'mb-2 flex';
+                
+                const promptSpan = document.createElement('span');
+                promptSpan.className = 'text-green-400 mr-2';
+                promptSpan.textContent = '>';
+                lineDiv.appendChild(promptSpan);
+                
+                const textSpan = document.createElement('span');
+                if (isHTML) {
+                    textSpan.innerHTML = text; // Just show instantly for HTML to avoid breaking tags
+                    lineDiv.appendChild(textSpan);
+                    terminalContent.appendChild(lineDiv);
+                    resolve();
+                } else {
+                    lineDiv.appendChild(textSpan);
+                    terminalContent.appendChild(lineDiv);
+                    
+                    let i = 0;
+                    const cursor = document.createElement('span');
+                    cursor.className = 'cursor-blink';
+                    lineDiv.appendChild(cursor);
+
+                    const interval = setInterval(() => {
+                        textSpan.textContent += text.charAt(i);
+                        i++;
+                        if (i >= text.length) {
+                            clearInterval(interval);
+                            lineDiv.removeChild(cursor);
+                            resolve();
+                        }
+                    }, 50); // Typing speed
+                }
+            });
+        }
+
+        async function runTerminal() {
+            // Initial delay
+            await new Promise(r => setTimeout(r, 1000));
+            
+            for (let i = 0; i < terminalLines.length; i++) {
+                const isHTML = terminalLines[i].includes('<');
+                await typeLine(terminalLines[i], isHTML);
+                // Wait between lines
+                await new Promise(r => setTimeout(r, 600));
+            }
+            
+            // Add final blinking cursor
+            const finalDiv = document.createElement('div');
+            finalDiv.innerHTML = '<span class="text-green-400 mr-2">></span><span class="cursor-blink"></span>';
+            terminalContent.appendChild(finalDiv);
+        }
+
+        // Start terminal animation
+        runTerminal();
+
+        // Form Handling
+        const form = document.getElementById('contact-form');
+        const successMsg = document.getElementById('form-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate API call
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i>';
+            
+            setTimeout(() => {
+                successMsg.classList.remove('hidden');
+                successMsg.classList.add('flex');
+                btn.textContent = originalText;
+                form.reset();
+            }, 1000);
+        });
+
+        function resetForm() {
+            successMsg.classList.add('hidden');
+            successMsg.classList.remove('flex');
+        }
+
+        // Scroll animations for process line (optional visual flair)
+        window.addEventListener('scroll', () => {
+            const processSection = document.getElementById('process');
+            const processLine = document.getElementById('process-line');
+            if (processSection && processLine) {
+                const rect = processSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    // Start drawing line when in view
+                    processLine.style.width = '100%';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
